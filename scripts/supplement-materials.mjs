@@ -2,7 +2,7 @@
 // Generates material for the paper supplement (paper/supplement/generated/):
 // - an overview of all AI tasks (trigger, model tier, reasoning effort, output) from their
 //   requests, captured from the app's own prompt builders with placeholder inputs («...»)
-//   and a stubbed fetch, so no request leaves the machine
+//   and a stubbed fetch, so no request leaves the machine, plus a row for text-to-speech
 // - the system prompts of the place analysis and the story, with the story's map excerpt
 //   and walk context sections, and the personalization instructions
 // - the constants that the supplement cites as LaTeX macros, and the place classes
@@ -468,7 +468,7 @@ function guideCharacterList() {
 			guide.storyLength &&
 				`first story part ${length.MIN_PARAGRAPHS}--${length.MAX_PARAGRAPHS} and continuations ${length.CONTINUATION_MIN_PARAGRAPHS}--${length.CONTINUATION_MAX_PARAGRAPHS} paragraphs`
 		].filter(Boolean);
-		return `\\textit{${latexEscape(guide.value)}} (${details.join(', ')})`;
+		return `\\textit{${latexEscape(withoutQualifier(guide.value))}} (${details.join(', ')})`;
 	}).join(', ');
 }
 
@@ -484,7 +484,7 @@ function guideInstructions(guide) {
 function familiarityRows() {
 	return uiConfig.FAMILIARITY.map(
 		(level) =>
-			`${latexEscape(level.name)} & ${latexEscape(level.storyInstructions)} & ${latexEscape(level.commentInstructions)} \\\\`
+			`${latexEscape(withoutQualifier(level.name))} & ${latexEscape(level.storyInstructions)} & ${latexEscape(level.commentInstructions)} \\\\`
 	).join('\n');
 }
 
@@ -540,15 +540,18 @@ function modelTier(model) {
 }
 
 function taskRows() {
-	return tasks
-		.map(({ name, trigger, request }) => {
-			const format = request.text?.format;
-			const output =
-				format?.type === 'json_schema' ? `JSON (\\texttt{${latexEscape(format.name)}})` : 'text';
-			const effort = request.reasoning?.effort || '--';
-			return `${latexEscape(name)} & ${latexEscape(trigger)} & ${modelTier(request.model)} & ${effort} & ${output} \\\\`;
-		})
-		.join('\n');
+	const rows = tasks.map(({ name, trigger, request }) => {
+		const format = request.text?.format;
+		const output =
+			format?.type === 'json_schema' ? `JSON (\\texttt{${latexEscape(format.name)}})` : 'text';
+		const effort = request.reasoning?.effort || '--';
+		return `${latexEscape(name)} & ${latexEscape(trigger)} & ${modelTier(request.model)} & ${effort} & ${output} \\\\`;
+	});
+	// Speech is not a Responses request, so no captured request describes it
+	rows.push(
+		`Read aloud & Read-aloud button in the story view & \\texttt{${latexEscape(uiConfig.AI_SPEECH_MODEL)}} & -- & audio \\\\`
+	);
+	return rows.join('\n');
 }
 
 function systemPrompt({ request, replacements }) {
@@ -564,9 +567,9 @@ const STUDY_FACTOR_NAMES = {
 	guideCharacter: 'Guide character',
 	familiarity: 'Familiarity',
 	labels: 'Interests',
-	lang: 'Output language',
+	lang: 'Language',
 	aiModelAdvanced: 'Story model',
-	location: 'Position'
+	location: 'Location'
 };
 const ALL_LABELS = uiConfig.LABELS.map((label) => label.value);
 
@@ -732,9 +735,7 @@ function writeStudyMaterials(runDir) {
 			return `${decimals(stats.mean)} (${decimals(stats.sd)})`;
 		}).join(' & ');
 	const columns = 2 + study.DIMENSIONS.length;
-	const levelRows = [
-		`All stories & ${rows.length} & ${meanCells(summary.overall.dimensions)} \\\\`
-	];
+	const levelRows = [`All texts & ${rows.length} & ${meanCells(summary.overall.dimensions)} \\\\`];
 	for (const factor of [...STUDY_FACTORS, 'location']) {
 		levelRows.push(
 			'\\midrule',
