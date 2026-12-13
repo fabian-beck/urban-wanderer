@@ -1,37 +1,45 @@
 // Narration and slides of the demo video. Each cue is spoken from the moment the journey reaches it
 // (journey.mjs, `say(key)`), usually together with the interaction it describes; the next cue waits
 // until the previous one has ended. Slide texts follow the sections of the paper's application
-// example.
+// example; the title slide names the paper, the end slide credits data, photos, and voice.
+
+import { AI_SPEECH_MODEL } from '../../src/constants/ui-config.js';
 
 export const SLIDES = {
 	title: {
+		kicker: 'Supplemental video',
 		title: 'Urban Wanderer',
-		subtitle: 'Personal, adaptive assistance for exploring cities on foot'
+		subtitle: 'Contextual and Personal Assistance for Exploring Urban Spaces',
+		note: 'Fabian Beck, University of Bamberg, Germany\nJoint Proceedings of the ACM IUI 2027 Workshops'
 	},
 	preferences: { kicker: 'Part 1', title: 'Personalization Settings' },
 	station: {
-		kicker: 'Part 2 · A visit of Bamberg, Germany',
+		kicker: 'Part 2 · A visit to Bamberg, Germany',
 		title: 'Arrival at the Train Station'
 	},
 	oldTown: {
-		kicker: 'Part 3 · A visit of Bamberg, Germany',
+		kicker: 'Part 3 · A visit to Bamberg, Germany',
 		title: 'Visiting the Historic Old Town'
 	},
 	erba: {
-		kicker: 'Part 4 · A visit of Bamberg, Germany',
+		kicker: 'Part 4 · A visit to Bamberg, Germany',
 		title: 'Strolling through Park and Suburban Area'
 	},
 	walk: { kicker: 'Part 5', title: 'Looking Back on the Walk' },
-	end: { title: 'Urban Wanderer', subtitle: 'Thanks for watching' }
+	end: {
+		title: 'Urban Wanderer',
+		subtitle: 'Thanks for watching',
+		note: `Data: Wikipedia, Wikidata,\n© OpenStreetMap contributors\n\nPhotos: Wikimedia Commons\n(authors and licenses are shown in the app)\n\nNarration: AI-generated voice\n(OpenAI ${AI_SPEECH_MODEL})`
+	}
 };
 
 export const NARRATION = {
 	intro:
-		'Urban Wanderer is an app prototype that provides assistance and context when navigating cities and urban spaces on foot. It uses artificial intelligence to offer content in a contextualized and personalized way that invites users to discover more.',
+		'Urban Wanderer is an app prototype that provides assistance and context when exploring cities and urban spaces on foot. It uses artificial intelligence to offer content in a contextualized and personalized way that invites users to discover more.',
 	front:
 		'At the start, the app invites the user to set personal preferences and reminds them of the ones currently set.',
 	preferencesInterests:
-		'In the preferences dialogue, most importantly, users can set their interests, for instance whether they are particularly interested in architecture, history, or nature.',
+		'In the preferences dialog, most importantly, users can set their interests, for instance whether they are particularly interested in architecture, history, or nature.',
 	preferencesGuide:
 		'Below, the familiarity with the place can be specified, as well as the guide character.',
 	preferencesMore: 'Language settings and more technical options are also available.',
@@ -70,7 +78,7 @@ export const NARRATION = {
 	detailsFacts:
 		'Below, data facts are shown for the place, some illustrated through background images.',
 	historyOpen:
-		'However, the location can also be characterized more holistically through a historic timeline that can be opened in another dialogue.',
+		'However, the location can also be characterized more holistically through a history timeline that can be opened in another dialog.',
 	historyScroll:
 		'The timeline can be scrolled, with vertical spacing visualizing the gaps between consecutive events. Individual places are highlighted and can be inspected also from this view.',
 	storyOpen:

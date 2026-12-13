@@ -34,6 +34,9 @@ export function installOverlay() {
 		}
 		.demo-slide-title { font-size: 34px; font-weight: 700; line-height: 1.2; color: #fff; }
 		.demo-slide-subtitle { font-size: 17px; line-height: 1.45; color: #d4d4d4; }
+		.demo-slide-note {
+			margin-top: 14px; font-size: 12.5px; line-height: 1.55; color: #a3a3a3; white-space: pre-line;
+		}
 		.demo-hidden { opacity: 0; }`;
 
 	let badge;
@@ -68,16 +71,17 @@ export function installOverlay() {
 	};
 
 	window.__demo = {
-		// Covers the app with a slide ({ kicker, title, subtitle }), styled apart from the app; a slide
+		// Covers the app with a slide ({ kicker, title, subtitle, note }), styled apart from the app; a slide
 		// that follows another one replaces its text in place
-		showSlide({ kicker, title, subtitle }) {
+		showSlide({ kicker, title, subtitle, note }) {
 			ensureOverlay();
 			const render = () => {
 				slideContent.replaceChildren(
 					...[
 						kicker && element('div', 'demo-slide-kicker', kicker),
 						element('div', 'demo-slide-title', title),
-						subtitle && element('div', 'demo-slide-subtitle', subtitle)
+						subtitle && element('div', 'demo-slide-subtitle', subtitle),
+						note && element('div', 'demo-slide-note', note)
 					].filter(Boolean)
 				);
 				slideContent.classList.remove('demo-hidden');

@@ -1,6 +1,6 @@
 // Configuration for the scripted demo video (see scripts/demo-video/record-demo.mjs).
 
-// The walk of the paper's application example (Section "Application Example: A Visit of Bamberg"):
+// The walk of the paper's application example (Section "Application Example: A Visit to Bamberg, Germany"):
 // the emulated GPS position at each stop.
 export const WALK_STOPS = {
 	station: { name: 'Train station', latitude: 49.9005, longitude: 10.8988 },
@@ -64,8 +64,8 @@ export const PACING = {
 	// Slides fade in and out, and stay a moment after their narration
 	slideFade: 500,
 	slideHold: 800,
-	// The end slide stays this long before the video ends
-	endHold: 3000,
+	// The end slide with the credits stays this long before the video ends
+	endHold: 6000,
 	// How long the read-aloud story plays in the video
 	appAudio: 8000,
 	// Scroll animations run at this speed (px/s), but take at least scrollMinMs
