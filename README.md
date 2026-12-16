@@ -55,7 +55,7 @@ npm run slides:stills         # scripted run through the running slides, saves s
 npm run slides:export         # PDF of the slides with the stills as fallback
 ```
 
-The app only shows what was recorded, so go through everything you want to show once with `slides:record` (starting from a reset app, ↺ below the phone). Present in the browser tab with the slides, not in presenter mode, since the app is live only there. Arrow keys change the slide even while the app has the focus; on the last slide the app plays the summary of the walk by itself until you click into it. Close other browser tabs with the slides while `slides:stills` runs, since Slidev keeps all open views on the same slide.
+The talk is a scripted walkthrough: every slide with a view brings the app to that view by itself, and the last slide goes from view to view with tabs to switch. You can use the app at any time, which stops the script; the next slide or ▶ below the phone returns to it. The app only shows what was recorded: `slides:stills` in record mode records the whole script, and anything else you want to show needs one rehearsal with `slides:record`. Present in the browser tab with the slides, not in presenter mode, since the app is live only there. Arrow keys change the slide even while the app has the focus. Close other browser tabs with the slides while `slides:stills` runs, since Slidev keeps all open views on the same slide. Views, stops, and their texts are defined in `slides/config.js`.
 
 ## Recording a Demo Video
 

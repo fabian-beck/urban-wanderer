@@ -1,12 +1,13 @@
 <!-- The opening scene behind the first slides: Helsinki's skyline above the text, in the distance
   (`scene: far` in the frontmatter), closer (`scene: near`), or all around (`scene: city`, moved to
   the part of the city around the slide's stop), and footsteps that walk toward it on the first
-  click of the near slide. Slides without `scene` have left it behind. -->
+  click of the near slide. On slides without `scene` it has moved out at the top, from where it
+  comes back. -->
 <script setup>
 import { useNav } from '@slidev/client';
 import { injectionSlidevContext } from '@slidev/client/constants.ts';
 import { injectLocal } from '@vueuse/core';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import skyline from './assets/helsinki-skyline.svg?raw';
 import { STOPS } from './config.js';
 
@@ -16,7 +17,13 @@ const { isPrintMode } = useNav();
 
 const frontmatter = computed(() => nav.currentSlideRoute.meta?.slide?.frontmatter ?? {});
 const scene = computed(() => frontmatter.value.scene ?? 'gone');
-const pan = computed(() => STOPS[frontmatter.value.stop]?.skylinePan ?? 0);
+// Stays on slides without a stop, so the skyline moves out and comes back in a straight line
+const pan = ref(0);
+watch(
+	() => STOPS[frontmatter.value.stop]?.skylinePan,
+	(skylinePan) => skylinePan !== undefined && (pan.value = skylinePan),
+	{ immediate: true }
+);
 const walking = computed(() => scene.value === 'near' && (isPrintMode.value || nav.clicks >= 1));
 
 // Footprints of a straight walk on the ground toward the city, seen in perspective from a camera
@@ -165,18 +172,22 @@ const placement = computed(() => ({
 .city .uw-ground {
 	opacity: 0.14;
 }
-.city .uw-skyline :deep(#skyline-mid) {
+.city .uw-skyline :deep(#skyline-mid),
+.gone .uw-skyline :deep(#skyline-mid) {
 	transform: scale(1.08);
 }
-.city .uw-skyline :deep(#skyline-near) {
+.city .uw-skyline :deep(#skyline-near),
+.gone .uw-skyline :deep(#skyline-near) {
 	transform: scale(1.2);
 }
+/* Out at the top, as large as in the city */
 .gone .uw-skyline {
-	transform: scale(1.5);
-	opacity: 0;
+	transform: translate(var(--pan), -360px) scale(1.4);
+	opacity: 0.14;
 }
 .gone .uw-ground {
-	opacity: 0;
+	transform: translateY(-360px);
+	opacity: 0.14;
 }
 
 .uw-steps {

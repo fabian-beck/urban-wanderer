@@ -26,7 +26,7 @@ Contextual and Personal Assistance for Exploring Urban Spaces
 
 <!--
 Present in the browser tab with the slides (not in presenter mode): the app is live there.
-Before the talk: go to the first stop and press ↺ below the phone to start with a fresh walk.
+The walk starts fresh on the third slide.
 -->
 
 ---
@@ -42,49 +42,110 @@ scene: near
 layout: walk
 scene: city
 stop: station
+view: start
 clicks: 3
 phoneAt: 2
 openAt: 3
 ---
 
-# Arriving
-
 <Principles :shown="$clicks >= 3 ? 2 : $clicks >= 1 ? 1 : 0" />
 
 <!--
 Clicks: contextualize, then the phone with its apps, then personalize while Urban Wanderer opens.
-Phone: Start walk. Comment, map, places here and nearby. Open a place for summary and facts.
+From here on, every slide brings the app to its view by itself. Use the app at any time: the script
+stops, and the next slide (or ▶ below the phone) returns to it.
+-->
+
+---
+layout: walk
+scene: city
+stop: station
+view: preferences
+---
+
+<Principles :shown="2" />
+
+<!--
+Interests, familiarity with the area, guide character. Table 2 of the paper.
+-->
+
+---
+layout: walk
+scene: city
+stop: station
+view: map
+---
+
+<Principles appear="invite" />
+
+<!--
+The walk starts. The map cannot be panned or zoomed: a direction to explore, not a route.
+invite appears when the location is loaded.
+-->
+
+---
+layout: walk
+scene: city
+stop: station
+view: places
+---
+
+<Principles />
+
+<!--
+Comment in the tone of the guide. Places here, around, nearby, with stars from the interests.
+-->
+
+---
+layout: walk
+scene: city
+stop: station
+view: place
+---
+
+<Principles />
+
+<!--
+Summary, rating with matching interests, fact cards.
 -->
 
 ---
 layout: walk
 scene: city
 stop: square
+view: story
 ---
 
-# Wandering
-
-<Principles :shown="2" />
+<Principles />
 
 <!--
-Phone: Update location (round button at the bottom). Star ratings follow the interests. Open the story.
+Next stop: Senate Square. The story is pregenerated; a place name opens a preview.
+-->
+
+---
+layout: walk
+scene: city
+stop: square
+view: history
+---
+
+<Principles />
+
+<!--
+Events of the places around on one timeline, with gaps made visible.
 -->
 
 ---
 layout: walk
 scene: city
 stop: venue
-clicks: 1
+view: walk
 ---
 
-# Getting here
-
-<Principles :shown="$clicks >= 1 ? 3 : 2" />
+<Principles />
 
 <!--
-Phone: Update location. No route: the map and nearby places only point to what else is there.
-Click: invite.
-Menu → Walk for the summary of the walk.
+Last stop: here, at Paasitorni. Earlier stops are marked on the map; the walk view lists them.
 -->
 
 ---
@@ -117,22 +178,21 @@ Menu → Walk for the summary of the walk.
 layout: walk
 scene: city
 stop: venue
-still: summary
-autoplay: true
+tour: [preferences, map, places, place, history, story, recap]
 ---
 
 <h1 class="app-title">Urban Wanderer</h1>
 
-<p class="lead">
-  <span class="contextualize">contextualize</span> ·
-  <span class="personalize">personalize</span> ·
-  <span class="invite">invite</span>
-</p>
+<Principles inline />
 
-<p class="mt-8 text-sm opacity-60">
-  github.com/fabian-beck/urban-wanderer<br />doi.org/10.5281/zenodo.23555033
+<ViewTabs />
+
+<p class="contact">
+  Fabian Beck · University of Bamberg · fabian.beck@uni-bamberg.de<br />
+  github.com/fabian-beck/urban-wanderer · doi.org/10.5281/zenodo.23555033
 </p>
 
 <!--
-The app plays the summary of the walk by itself. A click into the app stops it and hands over.
+The app goes from view to view by itself. A tab shows its view and stops the tour, and every view
+is the live app: use it for questions.
 -->
