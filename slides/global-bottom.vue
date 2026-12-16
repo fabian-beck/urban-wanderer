@@ -86,8 +86,11 @@ const placement = computed(() => ({
 
 <template>
 	<div class="uw-scene" :class="[scene, { walking, print: isPrintMode }]" :style="placement">
-		<div class="uw-skyline" v-html="skyline" />
-		<div class="uw-ground" />
+		<!-- Skyline and ground line leave and come back as one -->
+		<div class="uw-horizon">
+			<div class="uw-skyline" v-html="skyline" />
+			<div class="uw-ground" />
+		</div>
 		<svg class="uw-steps" viewBox="0 0 980 552" aria-hidden="true">
 			<defs>
 				<g id="uw-footprint">
@@ -115,11 +118,18 @@ const placement = computed(() => ({
 	color: #334155;
 	pointer-events: none;
 }
+.uw-horizon {
+	position: absolute;
+	right: 0;
+	bottom: var(--horizon);
+	left: 0;
+	transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
 .uw-skyline,
 .uw-ground {
 	position: absolute;
 	right: 0;
-	bottom: var(--horizon);
+	bottom: 0;
 	left: 0;
 	transition:
 		transform 1.6s cubic-bezier(0.4, 0, 0.2, 1),
@@ -165,11 +175,13 @@ const placement = computed(() => ({
 .near .uw-skyline :deep(#skyline-near) {
 	transform: scale(1.12);
 }
-.city .uw-skyline {
+.city .uw-skyline,
+.gone .uw-skyline {
 	transform: translateX(var(--pan)) scale(1.4);
 	opacity: 0.14;
 }
-.city .uw-ground {
+.city .uw-ground,
+.gone .uw-ground {
 	opacity: 0.14;
 }
 .city .uw-skyline :deep(#skyline-mid),
@@ -181,13 +193,8 @@ const placement = computed(() => ({
 	transform: scale(1.2);
 }
 /* Out at the top, as large as in the city */
-.gone .uw-skyline {
-	transform: translate(var(--pan), -360px) scale(1.4);
-	opacity: 0.14;
-}
-.gone .uw-ground {
+.gone .uw-horizon {
 	transform: translateY(-360px);
-	opacity: 0.14;
 }
 
 .uw-steps {

@@ -72,9 +72,25 @@ const stillId = computed(() =>
 const still = computed(() => `${import.meta.env.BASE_URL}stills/${stillId.value}.png`);
 
 const post = (message) => frame.value?.contentWindow?.postMessage(message, APP_URL);
+// A page of the app that was loaded before the app server stopped fails on its next request, so
+// the app is loaded again once the server is back
+const unreachable = ref(false);
+const checkServer = async () => {
+	const wasUnreachable = unreachable.value;
+	unreachable.value = await fetch(APP_URL, { mode: 'no-cors', cache: 'no-store' }).then(
+		() => false,
+		() => true
+	);
+	if (wasUnreachable && !unreachable.value && frame.value) {
+		frame.value.src = APP_URL;
+	}
+};
 const sendView = () => {
 	app.ready = null;
 	app.manual = false;
+	if (live.value) {
+		checkServer();
+	}
 	if (!view.value) {
 		post({ type: MESSAGE.stopView });
 		return;
@@ -212,7 +228,8 @@ const screenStyle = {
 			</div>
 		</div>
 		<div v-if="live" class="uw-phone-bar">
-			<span>⌖ {{ shownStop?.name }}</span>
+			<span v-if="unreachable" class="uw-phone-alert">App server not running (npm run slides)</span>
+			<span v-else>⌖ {{ shownStop?.name }}</span>
 			<span>
 				<button
 					v-if="view"
@@ -377,6 +394,9 @@ const screenStyle = {
 	padding: 0 6px;
 	font-size: 9px;
 	color: #9ca3af;
+}
+.uw-phone-alert {
+	color: #b91c1c;
 }
 .uw-phone-bar button {
 	margin-left: 8px;

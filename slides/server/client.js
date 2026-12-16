@@ -50,6 +50,11 @@
 		return;
 	}
 
+	// A scrollbar would narrow the app, which was recorded without one
+	const style = document.createElement('style');
+	style.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}';
+	document.documentElement.append(style);
+
 	let position = JSON.parse(sessionStorage.getItem(POSITION_KEY));
 	let announcePosition;
 	const positionKnown = new Promise((resolve) => {
