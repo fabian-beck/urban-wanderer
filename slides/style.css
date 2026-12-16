@@ -1,0 +1,102 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/permanent-marker';
+
+:root {
+	/* The paper's colors of the three design principles */
+	--uw-contextualize: rgb(0, 90, 120);
+	--uw-personalize: rgb(60, 0, 160);
+	--uw-invite: rgb(150, 100, 0);
+	--slidev-theme-primary: var(--uw-contextualize);
+}
+
+.slidev-layout {
+	font-family: 'Inter Variable', sans-serif;
+}
+
+.slidev-layout h1 {
+	font-weight: 650;
+	letter-spacing: -0.02em;
+}
+
+/* The app's title as it appears in the app */
+.slidev-layout h1.app-title {
+	color: #cc4522;
+	font-family: 'Permanent Marker', cursive;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+.slidev-layout .lead {
+	font-size: 1.5rem;
+	line-height: 1.4;
+	opacity: 0.75;
+}
+
+.contextualize {
+	color: var(--uw-contextualize);
+	font-weight: 650;
+}
+.personalize {
+	color: var(--uw-personalize);
+	font-weight: 650;
+}
+.invite {
+	color: var(--uw-invite);
+	font-weight: 650;
+}
+
+/* A row of steps or figures with arrows or gaps in between */
+.flow {
+	display: flex;
+	align-items: stretch;
+	gap: 0.75rem;
+	margin-top: 2.5rem;
+}
+.flow > div {
+	flex: 1;
+	padding: 0.9rem 0.8rem;
+	border: 1.5px solid currentColor;
+	border-radius: 8px;
+	font-size: 1rem;
+	line-height: 1.3;
+}
+.flow > div small {
+	display: block;
+	margin-top: 0.3rem;
+	color: #6b7280;
+	font-size: 0.75rem;
+}
+.flow > span {
+	align-self: center;
+	color: #9ca3af;
+}
+
+.figures {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2rem;
+	margin-top: 2.5rem;
+}
+.figures strong {
+	display: block;
+	font-size: 2.6rem;
+	font-weight: 650;
+	line-height: 1.1;
+}
+.figures span {
+	color: #6b7280;
+	font-size: 0.95rem;
+}
+
+/* Slides with a heading and little content sit in the middle */
+.slidev-layout.default {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+/* Calm slide changes: the old slide fades out before the new one fades in */
+:root {
+	--slidev-transition-duration: 1s;
+}

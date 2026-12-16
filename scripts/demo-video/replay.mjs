@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-const INDEX_FILE = 'index.json';
-const RESPONSES_DIR = 'responses';
+export const INDEX_FILE = 'index.json';
+export const RESPONSES_DIR = 'responses';
 // Speech for a long story streams for more than Playwright's default 30 s
 const NODE_FETCH_TIMEOUT_MS = 300_000;
 // Transient failures of requests fetched in Node (e.g., an overloaded Overpass server) are retried
@@ -13,9 +13,9 @@ const isTransientStatus = (status) => status === 429 || status >= 500;
 // Not replayed: they describe the original transfer, not the (decoded) body that is stored
 const DROPPED_HEADERS = new Set(['content-encoding', 'content-length', 'transfer-encoding']);
 
-const hash = (data) => createHash('sha1').update(data).digest('hex');
-const tokenize = (text) => new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
-const similarity = (a, b) => {
+export const hash = (data) => createHash('sha1').update(data).digest('hex');
+export const tokenize = (text) => new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
+export const similarity = (a, b) => {
 	let shared = 0;
 	for (const token of a) {
 		if (b.has(token)) {

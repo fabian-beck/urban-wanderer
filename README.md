@@ -43,6 +43,20 @@ You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
 
+## Presenting the Slides
+
+`slides/` holds a talk about the app as a [Slidev](https://sli.dev) deck that embeds the app itself: a phone on the slides runs the built app, and the GPS position follows the stops of the talk (a walk through Helsinki).
+
+```bash
+npm --prefix slides install   # once
+npm run slides:record         # rehearse online: every request of the app is recorded in slides/replay/
+npm run slides                # present offline: the app is answered from the recording
+npm run slides:stills         # scripted run through the running slides, saves stills of the app
+npm run slides:export         # PDF of the slides with the stills as fallback
+```
+
+The app only shows what was recorded, so go through everything you want to show once with `slides:record` (starting from a reset app, ↺ below the phone). Present in the browser tab with the slides, not in presenter mode, since the app is live only there. Arrow keys change the slide even while the app has the focus; on the last slide the app plays the summary of the walk by itself until you click into it. Close other browser tabs with the slides while `slides:stills` runs, since Slidev keeps all open views on the same slide.
+
 ## Recording a Demo Video
 
 The walk of the paper's application example can be recorded as a narrated video with Playwright, together with the stills used as the paper's screenshots:

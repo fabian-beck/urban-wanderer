@@ -27,3 +27,9 @@ eval-results
 
 # Demo video recordings
 /demo-video
+
+# Slides: recorded responses and stills of the embedded app, exported PDF, build output
+/slides/replay
+/slides/public/stills
+/slides/dist
+/slides/*.pdf

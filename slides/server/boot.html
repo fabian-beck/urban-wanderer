@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Urban Wanderer</title>
+	</head>
+	<body>
+		<script type="module">
+			// Opens the app only once the service worker controls the page, so no request escapes it
+			const { serviceWorker } = navigator;
+			await serviceWorker.register('/__uw/sw.js', { scope: '/' });
+			await serviceWorker.ready;
+			if (!serviceWorker.controller) {
+				await new Promise((resolve) =>
+					serviceWorker.addEventListener('controllerchange', resolve, { once: true })
+				);
+			}
+			location.replace('/');
+		</script>
+	</body>
+</html>
